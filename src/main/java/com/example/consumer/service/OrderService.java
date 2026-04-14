@@ -17,7 +17,7 @@ public class OrderService {
     @Autowired
     private PaymentRepository paymentRepository;
 
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void createOrder(OrderEntity order){
         OrderEntity savedOrder = orderRepository.save(order);
 
@@ -25,6 +25,10 @@ public class OrderService {
         payment.setOrderId(savedOrder.getOrderId());
         payment.setTotal(order.getPrice() * order.getQuantity());
         payment.setStatus("PAYMENT PROCESSED");
+
+        if(payment.getTotal() > 100){
+            throw new RuntimeException("Rolling back order");
+        }
 
         paymentRepository.save(payment);
     }

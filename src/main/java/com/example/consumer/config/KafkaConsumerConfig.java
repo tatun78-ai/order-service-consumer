@@ -1,4 +1,4 @@
-package com.example.consumer;
+package com.example.consumer.config;
 
 
 import com.example.order_service_producer.model.OrderEvent;
